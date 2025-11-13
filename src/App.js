@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 function App() {
 
   const [state, setState] = useState(0);
+  const [fruit, setFruit] = useState("Orange");
   const [league, setLeague] = useState({
     membre1: {
       nom: "Batman",
@@ -16,12 +17,27 @@ function App() {
   // setState()
   // setLeague()
 
+  useEffect(() => {
+    console.log('update fruit')
+  }, [fruit])
+
+  const handleClick = () =>{
+    setFruit("Pomme")
+  }
+  const handleClick2 = () =>{
+    console.log({state})
+    setState(2)
+  }
+
   return (
     <>
       <Headers />
       <h1>Home Page</h1>
       <div>Valeur du state (state): {state}</div>
+      <div>Valeur du state (fuit): {fruit}</div>
       <div>Valeur du state (league.membre1): {league.membre1.nom}</div>
+      <button onClick={handleClick}>Changer fruit</button>
+      <button onClick={handleClick2}>Changer state</button>
     </>
   );
 }
