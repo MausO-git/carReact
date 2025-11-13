@@ -1,24 +1,28 @@
-import logo from './logo.svg';
+// import logo from './logo.svg';
 import './App.css';
+import Headers from './components/Headers';
+import { useState, useEffect } from 'react';
 
 function App() {
+
+  const [state, setState] = useState(0);
+  const [league, setLeague] = useState({
+    membre1: {
+      nom: "Batman",
+      age: 45
+    },
+  })
+  // Fonction pour modifier le state
+  // setState()
+  // setLeague()
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Headers />
+      <h1>Home Page</h1>
+      <div>Valeur du state (state): {state}</div>
+      <div>Valeur du state (league.membre1): {league.membre1.nom}</div>
+    </>
   );
 }
 
