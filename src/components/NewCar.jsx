@@ -6,7 +6,9 @@ const NewCar = () => {
         <>
             <Headers />
             <h1>Ajout d'une voiture</h1>
-            <Link to="/">Retour</Link>
+            <button className="btn btn-primary">
+                <Link to="/" className="noLink white">Retour</Link>
+            </button>
         </>
     )
 }

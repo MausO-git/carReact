@@ -6,7 +6,9 @@ const NotFound = () => {
         <>
             <Headers />
             <h1>Il n'y a rien sur cette URL</h1>
-            <Link to="/">Retour</Link>
+            <button className="btn btn-primary">
+                <Link to="/" className="noLink white">Retour</Link>
+            </button>
         </>
     )
 }

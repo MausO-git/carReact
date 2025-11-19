@@ -8,7 +8,9 @@ const Marque = () => {
         <>
             <Headers />
             <h1>La marque : { brand }</h1>
-            <Link to="/marques">Retour</Link>
+            <button className="btn btn-primary">
+                <Link to="/marques" className="noLink white">Retour</Link>
+            </button>
         </>
      );
 }

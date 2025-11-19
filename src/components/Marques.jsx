@@ -6,7 +6,12 @@ const Marques = () => {
         <>
             <Headers />
             <h1>Liste des marques</h1>
-            <Link to="/">Retour</Link>
+            <ul>
+                <li><Link to="/marques/Alfa">Alfa</Link></li>
+            </ul>
+            <button className="btn btn-primary">
+                <Link to="/" className="noLink white">Retour</Link>
+            </button>
         </>
     )
 }

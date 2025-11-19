@@ -28,6 +28,14 @@
   color: #61dafb;
 }
 
+.noLink{
+  text-decoration: none;
+}
+
+.white{
+  color: white;
+}
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);

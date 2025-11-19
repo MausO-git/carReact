@@ -6,7 +6,9 @@ const Car = (props) => {
     return ( 
         <>
             <h1>La voiture : { name }</h1>
-            <Link to="/cars">Retour</Link>
+            <button className="btn btn-primary">
+                <Link to="/cars" className="noLink white">Retour</Link>
+            </button>
         </>
      );
 }

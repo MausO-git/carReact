@@ -10,25 +10,44 @@ import NewCar from './components/NewCar';
 import NotFound from './components/NotFound';
 import Car from './components/Car';
 import Marque from './components/Marque';
+import ErrorPage from './components/ErrorPage'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import 'bootstrap/dist/css/bootstrap.min.css'
 
-const MyApp = () => (
-  <Router>
-    <Routes>
-      <Route path='/' element={<App />} />
-      <Route path='cars/:name' element={<Car />} />
-      <Route path='cars' element={<Cars />} />
-      <Route path='cars/new' element={<NewCar />} />
-      <Route path='marques' element={<Marques />} />
-      <Route path='marques/:brand' element={<Marque />} />
-      <Route path='*' element={<NotFound />} />
-    </Routes>
-  </Router>
-)
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <App />,
+    errorElement: <ErrorPage />
+  },
+  {
+    path: "/marques",
+    element: <Marques />,
+  },
+  {
+    path: "/marques/:name",
+    element: <Marque />,
+  },
+  {
+    path: "/cars",
+    element: <Cars />,
+    children: [
+      {
+        path: "/cars/new",
+        element: <NewCar />,
+      },
+      {
+        path: "/cars/:name",
+        element: <Car />,
+      },
+    ]
+  },
+])
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <MyApp />
+    <RouterProvider router={router} />
   </React.StrictMode>
 );
 
